@@ -4,6 +4,9 @@ A complete production-ready authentication backend built using Node.js, Express,
 
 ## Features
 
+- Complete Role-based Access Control (Admin, Developer, Manager, Sales)
+- **Attendance Management**: Shift tracking with integrated intra-day break timing (`/break/start`, `/break/end`)
+- **Leave Applications**: Fully decoupled leave request and approval system
 - Centralized error handling
 - Inbound request validation with `express-validator`
 - Route rate limiting
@@ -20,39 +23,35 @@ backend/
 src/
   config/
     db.js
-    env.js
     logger.js
   controllers/
     auth.controller.js
-    admin.controller.js
+    attendanceController.js
+    leaveController.js
   services/
     auth.service.js
-    admin.service.js
   models/
+    User.js
     Admin.js
+    Attendance.js
+    Leave.js
   routes/
     auth.routes.js
-    admin.routes.js
+    attendanceRoutes.js
+    leaveRoutes.js
   middlewares/
     auth.middleware.js
     error.middleware.js
-    asyncHandler.js
-    validate.middleware.js
-    rateLimiter.js
   validators/
     auth.validator.js
   utils/
     ApiError.js
-    ApiResponse.js
-    generateToken.js
-    password.js
   seed/
     seedAdmin.js
   app.js
   server.js
 package.json
 .env
-.env.example
 ```
 
 ## Running the Application

@@ -25,6 +25,7 @@ import uploadRoutes from './routes/uploadRoutes.js';
 import fileRoutes from './routes/fileRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import invoiceRoutes from './routes/invoiceRoutes.js';
+import leaveRoutes from './routes/leaveRoutes.js';
 
 const app = express();
 
@@ -59,6 +60,7 @@ app.use('/api/upload', uploadRoutes);
 app.use('/api/files', fileRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/invoices', invoiceRoutes);
+app.use('/api/leaves', leaveRoutes);
 
 // 404 handler
 app.use((req, res, next) => {
